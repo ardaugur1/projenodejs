@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Nöbetçi Eczaneler</title>
+</head>
+<body>
+
+<h1>Bucak Nöbetçi Eczaneler</h1>
+
+<div id="liste">Yükleniyor...</div> <!-- BUNU EKLEDİN Mİ OLAY BİTER -->
+
+<script>
+    fetch("/api/nobetci")
+        .then(res => res.json())
+        .then(data => {
+
+            if (data.hata) {
+                document.getElementById("liste").innerHTML = "Veri alınamadı.";
+                return;
+            }
+
+            document.getElementById("liste").innerHTML =
+                data.map(e =>
+                    `<p>
+                        <strong>${e.ad}</strong><br>
+                        Tel: ${e.telefon}<br>
+                        Adres: ${e.adres}
+                    </p><hr>`
+                ).join("");
+        })
+        .catch(() => {
+            document.getElementById("liste").innerHTML = "Hata oluştu.";
+        });
+</script>
+
+</body>
+</html>
