@@ -3,47 +3,49 @@
 <head>
     <meta charset="UTF-8">
     <title>Bucak Nöbetçi Eczane</title>
-    <link rel="stylesheet" href="css/style.css"> 
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-<div class="container"> 
-    
+<div class="container">
+
     <aside class="sidebar">
         <div class="sidebar-header">
-            <span class="header-icon">☰</span> 
+            <span class="header-icon">☰</span>
             <span class="header-text">Bucak Nöbetçi</span>
         </div>
-        
+
         <a href="#" class="sidebar-btn active" onclick="showMainContent('anasayfa')">
-            <span class="btn-icon">🏠</span> 
+            <span class="btn-icon">🏠</span>
             Anasayfa
         </a>
+
         <a href="#" class="sidebar-btn" onclick="showMainContent('eczaneler')">
-            <span class="btn-icon">➕</span> 
+            <span class="btn-icon">➕</span>
             Tüm Eczaneler
         </a>
+
         <a href="#" class="sidebar-btn" onclick="showExpertView()">
-            <span class="btn-icon">💊</span> 
+            <span class="btn-icon">💊</span>
             Uzman Görüşü
         </a>
+
         <a href="#" class="sidebar-btn" onclick="showMainContent('iletisim')">
-            <span class="btn-icon">📞</span> 
-            İletişim & Konum
+            <span class="btn-icon">📞</span>
+            İletişim
         </a>
-        <a href="#" class="sidebar-btn" onclick="showMainContent('ayarlar')">
-            <span class="btn-icon">⚙️</span> 
-            Ayarlar
-        </a>
+
+    
     </aside>
 
     <div class="main-content">
-        
+
+        <!-- ANASAYFA -->
         <div id="anasayfa-content" class="content-area">
             <img id="logo" src="/img/eczane.png" alt="Eczane Logosu">
             <h1>Bucak Nöbetçi Eczaneler</h1>
             <hr>
-            
+
             <p>Güncel nöbetçi eczaneleri görmek için aşağıdaki butona tıklayın:</p>
             <div class="button-container">
                 <a href="/eczaneler">
@@ -51,55 +53,93 @@
                 </a>
             </div>
         </div>
-        
+
+        <!-- TÜM ECZANELER -->
+        <div id="eczaneler-content" class="content-area hidden">
+            <h1>Tüm Eczaneler</h1>
+            <hr>
+            <div id="eczaneListesi"></div>
+        </div>
+
+        <!-- UZMAN GÖRÜŞÜ -->
         <div id="expert-view" class="content-area hidden">
             <div class="expert-card">
-                <img src="/img/ahmet.jpeg" alt="Uzman Fotoğrafı" class="expert-photo"> 
+                <img src="/img/ahmet.jpeg" alt="Uzman Fotoğrafı" class="expert-photo">
                 <h3>Eczane Teknikeri Ahmet Gülden</h3>
                 <hr>
                 <p class="expert-opinion">
-                    "Bucak'ta nöbetçi eczanelerin listelenmesi, acil durumlarda vatandaşlar için hayati önem taşımaktadır. 
+                    "Bucak'ta nöbetçi eczanelerin listelenmesi, acil durumlarda vatandaşlar için hayati önem taşımaktadır.
                     Bu platformun sunduğu güncel veriler sayesinde sağlık hizmetlerine erişim kolaylaşmıştır."
                 </p>
             </div>
         </div>
-        
-        </div>
-</div>
-<div class="footer-filler">Veri Kaynağı: Sağlık Bakanlığı</div> 
+<!-- İLETİŞİM - KONUM -->
+<div id="iletisim-content" class="content-area hidden">
+    <h1>İletişim & Konum</h1>
+    <hr>
 
+    <p>
+        Bucak ilçesindeki nöbetçi ve tüm eczaneler bilgileri,
+        resmi kaynaklardan alınarak günlük olarak güncellenmektedir.
+    </p>
+
+    <br>
+
+    <h3>📍 Hizmet Bölgesi</h3>
+    <p>Bucak / Burdur</p>
+
+    <h3>📧 İletişim</h3>
+    <p>
+        E-posta: <a href="mailto:info@bucakeczane.com">info@bucakeczane.com</a>
+    </p>
+
+    <br>
+
+   
+    <h3>🚑 Acil Durum Numaraları</h3>
+    <ul style="line-height:1.8;list-style:none; padding-left:0;">
+        <li><b>112</b> Tüm Acil Numaralar</li>
+       
+    </ul>
+
+    <br>
+
+    <p style="font-size:14px; color:#666;">
+        ⚠️ Bilgiler bilgilendirme amaçlıdır. Hatalı bilgi fark ederseniz
+        lütfen bizimle iletişime geçiniz.
+    </p>
+</div>
+
+    </div>
+</div>
+
+<div class="footer-filler">Veri Kaynağı: Sağlık Bakanlığı</div>
 
 <script>
-    // Tüm içerik alanlarını yöneten ana fonksiyon
     function showMainContent(contentId) {
         const contents = document.querySelectorAll('.content-area');
         const buttons = document.querySelectorAll('.sidebar-btn');
 
-        // Tüm içerikleri gizle
-        contents.forEach(content => {
-            content.classList.add('hidden');
-        });
+        contents.forEach(c => c.classList.add('hidden'));
 
-        // İstenen içeriği göster
-        const targetContent = document.getElementById(contentId + '-content') || document.getElementById(contentId);
-        if (targetContent) {
-            targetContent.classList.remove('hidden');
-        }
+        const target =
+            document.getElementById(contentId + '-content') ||
+            document.getElementById(contentId);
 
-        // Tüm menü butonlarındaki 'active' sınıfını kaldır
-        buttons.forEach(button => {
-            button.classList.remove('active');
-        });
+        if (target) target.classList.remove('hidden');
 
-        // Tıklanan butona 'active' sınıfını ekle
-        document.querySelector(`.sidebar-btn[onclick*="${contentId}"]`).classList.add('active');
+        buttons.forEach(b => b.classList.remove('active'));
+        document.querySelector(`.sidebar-btn[onclick*="${contentId}"]`)?.classList.add('active');
     }
 
-    // Uzman Görüşü için özel fonksiyon (direkt #expert-view'ı açar)
     function showExpertView() {
         showMainContent('expert-view');
     }
 </script>
+
+<!-- TÜM ECZANELER SCRIPT -->
+<script src="/js/Eczaneler.js"></script>
+<script src="/js/Listele.js"></script>
 
 </body>
 </html>
